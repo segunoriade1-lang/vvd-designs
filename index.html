@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>VVD Designs · Faux Floral Rentals, Calgary</title>
+<meta name="description" content="Rent faux statement arrangements and table centrepieces for your Calgary wedding or event. Pick what you need and get a quote in under a minute." />
+<meta property="og:title" content="VVD Designs · Faux Floral Rentals, Calgary" />
+<meta property="og:description" content="Faux statement arrangements and table centrepieces to rent. Pick what you need and get a quote in under a minute." />
+<meta property="og:image" content="img/hero.webp" />
+<meta name="theme-color" content="#7a6250" />
+<link rel="icon" type="image/png" href="img/favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+/*
+VOICE: warm, unhurried, a florist's counter, not a store.
+IDEA: an order card on a florist's counter: pieces laid out, the running quote written beside them.
+PICTURE: arched hero photo over a burgundy block; each arrangement has a swipeable carousel from studio shot to styled room.
+COLOUR and TYPE: ivory ground, deep burgundy quote card, antique gold hairlines; Cormorant Garamond + Jost.
+LAYOUT: short hero, then the pieces and a sticky quote card side by side; on phones a bottom bar opens the quote.
+*/
+:root{
+  --ivory:#f6f1e7;--paper:#fbf8f2;--sand:#ece3d3;--ink:#2a241f;--muted:#6f625a;
+  --wine:#7a6250;--wine-2:#67513f;--blush:#f1ebe3;--gold:#b48c55;--gold-soft:#d9c29b;--line:#e2d7c4;
+  --radius:18px;--shadow:0 18px 40px -22px rgba(60,45,35,.45),0 2px 6px rgba(60,45,35,.06);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.6 "Jost",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;margin:0;text-wrap:balance}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,18px)}
+
+/* Header */
+header{position:sticky;top:0;z-index:30;background:rgba(246,241,231,.88);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.scrolled{border-color:var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:72px}
+.bar img{height:30px;width:auto}
+.bar nav{display:flex;align-items:center;gap:22px;font-size:14px}
+.bar nav a{text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;border:0;background:var(--wine);color:#fff;font-weight:500;font-size:15px;text-decoration:none;transition:background .2s,transform .2s}
+.btn:hover{background:var(--wine-2)}
+.btn:active{transform:scale(.98)}
+.btn.small{min-height:40px;padding:0 18px;font-size:14px}
+
+/* Hero */
+.hero{position:relative;padding:28px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(44px,6vw,80px);letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:var(--wine)}
+.hero p{font-size:18px;color:var(--muted);max-width:30em;margin:20px 0 28px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.facts span{font-size:13px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper)}
+.art{position:relative;justify-self:end;width:min(100%,500px);aspect-ratio:5/5.4}
+.art::before{content:"";position:absolute;inset:12% -6% -6% 14%;background:var(--wine);border-radius:240px 240px 24px 24px}
+.art::after{content:"";position:absolute;inset:4% 6% 6% 2%;border:1px solid var(--gold);border-radius:240px 240px 20px 20px;transform:translate(-14px,-14px)}
+.art img{position:relative;z-index:1;width:88%;height:94%;object-fit:cover;border-radius:240px 240px 20px 20px;box-shadow:var(--shadow)}
+.seal{position:absolute;z-index:2;right:2%;bottom:10%;background:var(--paper);border-radius:16px;padding:14px 18px;box-shadow:var(--shadow);font-size:13px;line-height:1.35}
+.seal b{display:block;font:600 24px/1 "Cormorant Garamond",serif;color:var(--wine)}
+
+/* Shop */
+.shop{padding:24px 0 96px}
+.shop-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:28px}
+.shop-head h2{font-size:clamp(34px,4vw,50px)}
+.shop-head p{margin:0;color:var(--muted);max-width:26em}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:32px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.card{background:var(--paper);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s}
+.card.on{outline:2px solid var(--gold)}
+.photo{position:relative;aspect-ratio:4/4;background:var(--sand);width:100%;overflow:hidden}
+.track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.nav{position:absolute;top:50%;z-index:2;width:40px;height:40px;margin-top:-20px;border:0;border-radius:50%;background:rgba(251,248,242,.9);font-size:20px;line-height:1;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.12);opacity:0;transition:opacity .25s}
+.nav.prev{left:12px}.nav.next{right:12px}
+.photo:hover .nav,.nav:focus-visible{opacity:1}
+.dots{position:absolute;left:0;right:0;bottom:12px;z-index:2;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:0 0 0 1px rgba(0,0,0,.08);transition:.25s}
+.dots i.on{background:#fff;width:20px;border-radius:4px}
+.peek{position:absolute;left:12px;top:12px;z-index:2;font-size:12px;background:rgba(251,248,242,.92);padding:6px 12px;border-radius:999px;transition:opacity .3s}
+.count-badge{position:absolute;top:12px;right:12px;z-index:2;min-width:34px;height:34px;padding:0 10px;border-radius:999px;background:var(--wine);color:#fff;display:grid;place-items:center;font-weight:600;font-size:15px;transform:scale(0);transition:transform .25s}
+.card.on .count-badge{transform:scale(1)}
+.body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.kind{font-size:12px;color:var(--gold);font-weight:600;letter-spacing:.04em}
+.body h3{font-size:28px}
+.desc{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+.price{margin:6px 0 10px;font-size:15px}
+.price b{font:600 26px/1 "Cormorant Garamond",serif}
+.price span{color:var(--muted);font-size:13px}
+.buy{margin-top:auto}
+.step{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;border:1px solid var(--line);border-radius:999px;background:#fff}
+.step button{height:48px;border:0;background:none;font-size:24px;line-height:1;border-radius:999px}
+.step button:hover:not(:disabled){background:var(--ivory)}
+.step button:disabled{opacity:.3;cursor:default}
+.step output{text-align:center;font-weight:600;font-size:18px}
+.chips{display:flex;gap:6px;margin-top:10px}
+.chips button{flex:1;min-width:0;height:36px;border:1px solid var(--line);background:none;border-radius:999px;font-size:13px}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chips button:disabled{opacity:.3;cursor:default}
+.left{font-size:12px;color:var(--muted);margin-top:8px}
+
+/* Quote card */
+.quote{position:sticky;top:96px;background:linear-gradient(160deg,#f6f1ea 0%,#ede5da 100%);color:var(--ink);border-radius:24px;padding:26px 24px 24px;box-shadow:0 30px 60px -32px rgba(122,98,80,.45),0 2px 6px rgba(60,45,35,.05);isolation:isolate}
+.quote::before{content:"";position:absolute;inset:8px;border:1px solid rgba(180,140,85,.4);border-radius:18px;pointer-events:none;z-index:-1}
+.q-top{display:flex;justify-content:space-between;align-items:baseline}
+.quote h2{font-size:32px;color:var(--ink)}
+.close{display:none;border:0;background:rgba(36,28,26,.06);width:40px;height:40px;border-radius:50%;font-size:20px}
+.empty{color:var(--muted);font-size:15px;margin:14px 0 4px}
+.lines{list-style:none;padding:0;margin:16px 0 0}
+.lines li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(122,98,80,.14);font-size:15px}
+.lines li span:last-child{white-space:nowrap}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 4px}
+.total b{font:600 40px/1 "Cormorant Garamond",serif;color:var(--wine)}
+.note{font-size:12.5px;color:var(--muted);margin:0 0 18px;line-height:1.5}
+form{display:grid;gap:12px}
+form[hidden]{display:none}
+label{display:grid;gap:6px;font-size:13px;color:var(--muted)}
+input,textarea{width:100%;font:16px "Jost",sans-serif;color:var(--ink);background:#fffdf9;border:1px solid rgba(122,98,80,.16);border-radius:12px;padding:12px 14px;min-height:48px}
+input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+textarea{min-height:76px;resize:vertical}
+.addnote{background:none;border:0;padding:0;text-align:left;color:var(--wine);font-size:13px;text-decoration:underline;text-underline-offset:3px;justify-self:start}
+.send{width:100%;background:var(--wine);color:#fff;min-height:54px;font-size:16px;font-weight:600;margin-top:4px}
+.send:hover{background:var(--wine-2)}
+.send:disabled{opacity:.45;cursor:default}
+.fine{font-size:12px;color:var(--muted);text-align:center;margin:10px 0 0}
+.done{text-align:left}
+.done h3{font-size:34px;color:var(--ink);margin:8px 0 8px}
+.done p{color:var(--muted);margin:0 0 18px}
+.done .btn{width:100%;margin-top:10px;background:#fffdf9;color:var(--ink);border:1px solid rgba(122,98,80,.2)}
+.done .btn.primary{background:var(--wine);color:#fff;border:0}
+.again{background:none;border:0;color:var(--wine);text-decoration:underline;margin-top:16px;font-size:13px}
+
+/* Mobile quote bar */
+.mbar{display:none}
+
+/* Reviews */
+.reviews{padding:84px 0;background:var(--blush);color:var(--ink);position:relative;overflow:hidden;border-top:1px solid var(--line)}
+.reviews::before{content:"“";position:absolute;right:4vw;top:-60px;font:500 420px/1 "Cormorant Garamond",serif;color:rgba(180,140,85,.16);pointer-events:none}
+.reviews .wrap{position:relative}
+.reviews h2{font-size:clamp(34px,4vw,50px);margin-bottom:34px}
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+.rev{background:#fffdf9;border:1px solid rgba(180,140,85,.3);border-radius:22px;padding:32px 32px 28px;margin:0;box-shadow:var(--shadow)}
+.rev .stars{color:var(--gold);letter-spacing:4px;font-size:15px}
+.rev blockquote{margin:14px 0 22px;font:500 clamp(22px,2.2vw,27px)/1.35 "Cormorant Garamond",serif;color:var(--ink)}
+.rev figcaption{font-size:14px;color:var(--muted)}
+.rev figcaption b{color:var(--ink);font-weight:500}
+.rev.soon{border-style:dashed;background:transparent;box-shadow:none;display:grid;place-items:center;text-align:center;color:var(--muted);min-height:200px}
+.rev.soon p{margin:0;max-width:22em}
+.hero-quote{margin:22px 0 0;font-size:14px;color:var(--muted)}
+.hero-quote b{font:italic 500 19px "Cormorant Garamond",serif;color:var(--ink)}
+
+/* How + gallery */
+.how{padding:84px 0;background:var(--paper);border-top:1px solid var(--line)}
+.how h2{font-size:clamp(34px,4vw,50px);margin-bottom:36px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.steps div{position:relative;padding-top:56px}
+.steps svg{position:absolute;top:0;left:0;width:40px;height:40px;color:var(--wine)}
+.steps h3{font-size:26px;margin-bottom:8px}
+.steps p{margin:0;color:var(--muted)}
+.gallery{padding:84px 0 96px}
+.gallery-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:26px}
+.gallery h2{font-size:clamp(34px,4vw,50px)}
+.gallery-head p{margin:0;color:var(--muted);max-width:24em}
+.strip{display:grid;grid-template-columns:1.3fr 1fr .8fr 1fr;grid-template-rows:240px 240px;gap:14px}
+.strip img{width:100%;height:100%;object-fit:cover;border-radius:16px}
+.strip img:nth-child(1){grid-row:span 2}
+.strip img:nth-child(4){grid-row:span 2}
+footer{background:#3b3129;color:#ece3d6;padding:56px 0 40px}
+footer .wrap{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+footer img{height:44px;width:auto;margin-bottom:14px}
+footer p{margin:0;font-size:14px;color:#c4b5a2}
+footer nav{display:flex;gap:22px;font-size:14px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;transition:.3s;z-index:60;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media (max-width:1120px){
+  .layout{grid-template-columns:minmax(0,1fr) 330px}
+}
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;gap:28px}
+  .art{justify-self:stretch;width:auto;aspect-ratio:16/10;margin:0 4px 6px}
+  .art::before{inset:16% -4px -10px 22%;border-radius:200px 200px 20px 20px}
+  .art::after{display:none}
+  .art img{width:94%;height:100%;border-radius:200px 200px 18px 18px}
+  .seal{right:0;bottom:-4px;padding:10px 14px}
+  .seal b{font-size:20px}
+  .hero h1{font-size:44px}
+  .facts{margin-top:18px}
+  .hero{padding:10px 0 32px}
+  .hero p{margin:14px 0 0}
+  .hero .btn{display:none}
+  .layout{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+  .card{flex-direction:row}
+  .photo{width:40%;aspect-ratio:auto;min-height:100%;flex:none}
+  .body{padding:14px 14px 16px}
+  .body h3{font-size:24px}
+  .desc{display:none}
+  .price{margin:2px 0 8px}
+  .peek{display:none}
+  .nav{display:none}
+  .shop-head{flex-direction:column;align-items:start;gap:8px}
+  .quote{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:50;border-radius:24px 24px 0 0;max-height:88vh;overflow:auto;transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+  .quote.open{transform:none}
+  .close{display:grid;place-items:center}
+  .scrim{position:fixed;inset:0;background:rgba(36,28,26,.45);z-index:45;opacity:0;pointer-events:none;transition:opacity .3s}
+  .scrim.open{opacity:1;pointer-events:auto}
+  .mbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--wine);color:#fff;border-radius:999px;padding:8px 8px 8px 22px;box-shadow:0 16px 30px -12px rgba(122,98,80,.55);transform:translateY(140%);transition:transform .35s}
+  .mbar.show{transform:none}
+  .mbar b{font:600 24px/1 "Cormorant Garamond",serif}
+  .mbar small{display:block;font-size:12px;color:var(--gold-soft)}
+  .mbar .btn{background:var(--gold);color:var(--ink)}
+  .steps{grid-template-columns:1fr;gap:30px}
+  .strip{grid-template-columns:1fr 1fr;grid-template-rows:200px 200px 200px}
+  .strip img:nth-child(1){grid-row:span 1;grid-column:span 2}
+  .strip img:nth-child(4){grid-row:span 1}
+  .gallery-head{flex-direction:column;align-items:start}
+  .bar nav .ig{display:none}
+  footer{padding-bottom:110px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header id="top">
+  <div class="wrap bar">
+    <a href="#top" aria-label="VVD Designs home"><img src="img/logo-dark.png" alt="VVD Designs" width="92" height="30" /></a>
+    <nav>
+      <a class="ig" href="https://www.instagram.com/vvd_design" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn small" href="#shop">Get a quote</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Wedding florals,<br /><em>ready to rent.</em></h1>
+        <p>Faux statement arrangements and table centrepieces for Calgary weddings and events. They look fresh all day and never wilt. Pick what you need and get your quote in under a minute.</p>
+        <a class="btn" href="#shop">Choose your florals ↓</a>
+        <p class="hero-quote"><b>“Beyond stunning!!”</b> &nbsp;Sarah, wedding client</p>
+        <div class="facts"><span>3-day rental</span><span>Pickup in Calgary</span><span>No payment to request a quote</span></div>
+      </div>
+      <div class="art">
+        <img src="img/hero.webp" alt="Long reception table with our centrepieces and candlelight" width="1600" height="1067" fetchpriority="high" />
+        <div class="seal"><b>Our pieces</b>at our own wedding</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="shop" id="shop">
+    <div class="wrap">
+      <div class="shop-head">
+        <h2>Choose your pieces</h2>
+        <p>Tap + or pick a number. Your quote fills in as you go.</p>
+      </div>
+      <div class="layout">
+        <div class="grid" id="grid"></div>
+
+        <aside class="quote" id="quote" aria-label="Your quote">
+          <div class="q-top">
+            <h2>Your quote</h2>
+            <button class="close" id="close" aria-label="Close quote">×</button>
+          </div>
+          <div id="qbody"></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews" aria-labelledby="rev-h">
+    <div class="wrap">
+      <h2 id="rev-h">Kind words</h2>
+      <div class="rev-grid" id="revs"></div>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="wrap">
+      <h2>Simple from start to finish</h2>
+      <div class="steps">
+        <div>
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 34V18"/><path d="M20 18c0-6 4-10 10-10 0 6-4 10-10 10Z"/><path d="M20 22c0-5-3-8-8-8 0 5 3 8 8 8Z"/></svg>
+          <h3>Pick your pieces</h3>
+          <p>Choose arrangements and quantities above and send your quote request with your event date.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="9" width="26" height="24" rx="4"/><path d="M7 16h26M14 5v7M26 5v7"/><path d="m15 25 3.5 3L25 21"/></svg>
+          <h3>We confirm your date</h3>
+          <p>We check availability, confirm your quote and arrange a pickup time that suits you.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 33s-11-6.5-11-15a6 6 0 0 1 11-3.3A6 6 0 0 1 31 18c0 8.5-11 15-11 15Z"/></svg>
+          <h3>Pick up, celebrate, return</h3>
+          <p>Collect your florals before the day, enjoy them, and bring them back within your 3-day rental.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery">
+    <div class="wrap">
+      <div class="gallery-head">
+        <h2>See them in the room</h2>
+        <p>Every piece was first chosen and styled for our own wedding.</p>
+      </div>
+      <div class="strip">
+        <img src="img/g-altar.webp" alt="Bride and groom at the altar beside a white statement arrangement" loading="lazy" />
+        <img src="img/g-round.webp" alt="Round reception table with a rose and hydrangea centrepiece" loading="lazy" />
+        <img src="img/g-aisle.webp" alt="Ceremony aisle lined with white florals" loading="lazy" />
+        <img src="img/g-head.webp" alt="Candlelit head table with floral arrangements" loading="lazy" />
+        <img src="img/g-long.webp" alt="Long reception tables with centrepieces and candles" loading="lazy" />
+        <img src="img/styled-round.webp" alt="Close view of a centrepiece on a dressed table" loading="lazy" />
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <img src="img/logo-light.png" alt="VVD Designs" width="135" height="44" loading="lazy" />
+      <p>Faux floral rentals for weddings and events · Calgary, Alberta</p>
+    </div>
+    <nav>
+      <a href="#shop">Get a quote</a>
+      <a href="https://www.instagram.com/vvd_design" target="_blank" rel="noopener">Instagram @vvd_design</a>
+      <a id="mailLink" href="#">Email</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- Netlify Forms: this hidden copy lets Netlify detect the quote form. Keep the field names in sync with the script. -->
+<form name="quote" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input name="bot-field" /><input name="date" /><input name="name" /><input name="contact" /><textarea name="note"></textarea><textarea name="quote"></textarea><input name="total" />
+</form>
+<div class="scrim" id="scrim"></div>
+<div class="mbar" id="mbar" role="region" aria-label="Quote summary">
+  <div><small id="mcount">0 pieces</small><b id="mtotal">$0</b></div>
+  <button class="btn" id="mopen">See my quote</button>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<p class="sr" aria-live="polite" id="live"></p>
+
+<script>
+{
+/* ============ Edit here ============ */
+const CONFIG = {
+  // Hosting on Netlify? Leave this empty: requests go to Netlify Forms (turn on form detection and an email notification in Netlify).
+  // Hosting anywhere else? Paste a Formspree form URL (formspree.io, free) here instead.
+  formEndpoint: "",
+  email: "hello@vvddesigns.ca",
+  instagram: "vvd_design",
+  rental: "3-day rental",
+};
+// Prices are per 3-day rental. "pool" pieces share stock (6 large arrangements in total).
+const POOLS = { large: 6, centre: 12 };
+const ITEMS = [
+  { id: "statement", pool: "large", kind: "Statement arrangement", name: "Statement Arrangement", desc: "Roses, hydrangea, delphinium and calla lilies in white and soft green. Made for the altar, the aisle, the entrance or the head table.", price: 50, imgs: [["img/white-statement.webp", "Statement arrangement, front view"], ["img/garden-statement.webp", "Statement arrangement from another side, showing the green hydrangea"], ["img/styled-altar.webp", "Statement arrangement beside the altar at a wedding"], ["img/g-altar.webp", "Bride and groom at the altar with the statement arrangement"]], chips: [1, 2, 4, 6] },
+  { id: "rose", pool: "centre", kind: "Table centrepiece", name: "Rose & Hydrangea Centrepiece", desc: "A low cluster of white roses and green hydrangea with one burgundy rose. Made for guest tables.", price: 35, imgs: [["img/rose-centrepiece.webp", "Rose and hydrangea centrepiece"], ["img/styled-long.webp", "Centrepieces on long reception tables with candles"], ["img/styled-round.webp", "Centrepiece on a round guest table"]], chips: [4, 8, 12] },
+];
+// Reviews: add more objects here as they come in.
+const REVIEWS = [
+  { name: "Sarah", event: "Wedding client", text: "These floral arrangements were beyond stunning!! They came out even better in person and are such great quality. From arranging the rental for the weekend of our wedding to pickup and dropoff, it was completely seamless. Oriade is very thorough and accommodating through the entire process. It was truly the prettiest aspect of our wedding ceremony! 🤍🥂" },
+];
+/* =================================== */
+
+const $ = (s) => document.querySelector(s);
+const money = (n) => "$" + n.toLocaleString("en-CA");
+let qty = {}; ITEMS.forEach((i) => (qty[i.id] = 0));
+let stage = "build"; // build | done
+let sent = null;
+try { const s = JSON.parse(localStorage.getItem("vvd-quote") || "{}"); ITEMS.forEach((i) => { if (Number.isInteger(s[i.id])) qty[i.id] = s[i.id]; }); } catch (e) {}
+const save = () => { try { localStorage.setItem("vvd-quote", JSON.stringify(qty)); } catch (e) {} };
+
+const used = (pool, except) => ITEMS.filter((i) => i.pool === pool && i.id !== except).reduce((n, i) => n + qty[i.id], 0);
+const maxFor = (item) => POOLS[item.pool] - used(item.pool, item.id);
+const count = () => ITEMS.reduce((n, i) => n + qty[i.id], 0);
+const total = () => ITEMS.reduce((n, i) => n + qty[i.id] * i.price, 0);
+
+$("#grid").innerHTML = ITEMS.map((i) => `
+  <article class="card" id="card-${i.id}">
+    <div class="photo" data-car>
+      <div class="track" tabindex="0" aria-label="${i.name} photos">${i.imgs.map(([src, alt], k) => `<img src="${src}" alt="${alt}" ${k ? 'loading="lazy"' : ""} />`).join("")}</div>
+      <button class="nav prev" type="button" data-prev aria-label="Previous photo">‹</button>
+      <button class="nav next" type="button" data-next aria-label="Next photo">›</button>
+      <span class="peek">Swipe to see it styled</span>
+      <div class="dots">${i.imgs.map((_, k) => `<i class="${k ? "" : "on"}"></i>`).join("")}</div>
+      <span class="count-badge" data-badge></span>
+    </div>
+    <div class="body">
+      <span class="kind">${i.kind}</span>
+      <h3>${i.name}</h3>
+      <p class="desc">${i.desc}</p>
+      <div class="buy">
+      <p class="price"><b>${money(i.price)}</b> <span>each · ${CONFIG.rental}</span></p>
+      <div class="step">
+        <button type="button" data-dec="${i.id}" aria-label="Remove one ${i.name}">−</button>
+        <output data-qty aria-label="${i.name} quantity">0</output>
+        <button type="button" data-inc="${i.id}" aria-label="Add one ${i.name}">+</button>
+      </div>
+      <div class="chips">${i.chips.map((c) => `<button type="button" data-set="${i.id}" data-n="${c}" aria-pressed="false">${c}</button>`).join("")}</div>
+      <div class="left" data-left></div>
+      </div>
+    </div>
+  </article>`).join("");
+
+function setQty(id, n) {
+  const item = ITEMS.find((i) => i.id === id);
+  const m = maxFor(item);
+  const next = Math.max(0, Math.min(n, m));
+  if (n > m) toast(item.pool === "large" ? `We have ${POOLS.large} statement arrangements in total` : `We have ${POOLS.centre} centrepieces in total`);
+  qty[id] = next;
+  if (stage === "done") stage = "build";
+  save(); render();
+  $("#live").textContent = `${item.name}: ${next}. Quote total ${money(total())}.`;
+}
+
+function renderCards() {
+  ITEMS.forEach((i) => {
+    const el = $("#card-" + i.id), q = qty[i.id], m = maxFor(i);
+    el.classList.toggle("on", q > 0);
+    el.querySelector("[data-qty]").textContent = q;
+    el.querySelector("[data-badge]").textContent = q;
+    el.querySelector("[data-dec]").disabled = q === 0;
+    el.querySelector("[data-inc]").disabled = q >= m;
+    el.querySelectorAll("[data-set]").forEach((b) => { const n = +b.dataset.n; b.setAttribute("aria-pressed", String(q === n)); b.disabled = n > m; });
+    const poolLeft = POOLS[i.pool] - used(i.pool);
+    el.querySelector("[data-left]").textContent = poolLeft === 0 ? "All reserved in your quote" : `${poolLeft} of ${POOLS[i.pool]} left to add`;
+  });
+}
+
+function summaryText(d) {
+  const lines = ITEMS.filter((i) => qty[i.id]).map((i) => `${qty[i.id]} × ${i.name} (${money(i.price)} each) = ${money(qty[i.id] * i.price)}`);
+  return [
+    "VVD Designs quote request",
+    d && d.date ? `Event date: ${d.date}` : "",
+    d && d.name ? `Name: ${d.name}` : "",
+    d && d.contact ? `Contact: ${d.contact}` : "",
+    "", ...lines, "", `Estimated total: ${money(total())} (${CONFIG.rental})`,
+    d && d.note ? `\nNote: ${d.note}` : "",
+  ].join("\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+
+function renderQuote() {
+  const body = $("#qbody");
+  $("#quote h2").textContent = stage === "done" ? "Request ready" : "Your quote";
+  if (stage === "done" && sent) {
+    body.innerHTML = `
+      <div class="done">
+        <h3>Thank you, ${esc(sent.first)}.</h3>
+        <p>${sent.ok ? `Your request is with us. We'll be in touch at ${esc(sent.contact)} to confirm ${esc(sent.dateLabel)}.` : `Your email app should have opened with your quote ready to send. If it didn't, copy your quote and send it to us by email or Instagram.`}</p>
+        <button class="btn primary" type="button" id="copy">Copy my quote</button>
+        <a class="btn" href="https://ig.me/m/${CONFIG.instagram}" target="_blank" rel="noopener">Message us on Instagram</a>
+        <button class="again" type="button" id="again">Start a new quote</button>
+      </div>`;
+    $("#copy").onclick = async () => { try { await navigator.clipboard.writeText(summaryText(sent)); toast("Quote copied"); } catch (e) { toast("Couldn't copy. Select the text instead"); } };
+    $("#again").onclick = () => { ITEMS.forEach((i) => (qty[i.id] = 0)); stage = "build"; sent = null; save(); render(); };
+    return;
+  }
+  const n = count();
+  if (!n) {
+    body.innerHTML = `<p class="empty">Tap + on any arrangement to start. Your total appears here.</p>`;
+    return;
+  }
+  const keep = readForm();
+  const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+  body.innerHTML = `
+    <ul class="lines">${ITEMS.filter((i) => qty[i.id]).map((i) => `<li><span>${qty[i.id]} × ${i.name}</span><span>${money(qty[i.id] * i.price)}</span></li>`).join("")}</ul>
+    <div class="total"><span>Estimated total</span><b>${money(total())}</b></div>
+    <p class="note">${CONFIG.rental}, pickup in Calgary. We confirm your final quote and availability before anything is booked.</p>
+    <form id="form" novalidate>
+      <label>Event date<input type="date" name="date" required min="${today.toISOString().slice(0, 10)}" value="${esc(keep.date || "")}" /></label>
+      <label>Your name<input name="name" autocomplete="name" required placeholder="First and last name" value="${esc(keep.name || "")}" /></label>
+      <label>Phone or email<input name="contact" autocomplete="email" required placeholder="Where we should reply" value="${esc(keep.contact || "")}" /></label>
+      ${keep.note ? `<label>Note<textarea name="note">${esc(keep.note)}</textarea></label>` : `<button type="button" class="addnote" id="addnote">+ Add a note (venue, colours, questions)</button>`}
+      <button class="btn send" type="submit">Send my quote request</button>
+      <p class="fine">No payment needed. We reply to confirm.</p>
+    </form>`;
+  const an = $("#addnote");
+  if (an) an.onclick = () => { an.outerHTML = `<label>Note<textarea name="note" placeholder="Venue, colours, questions"></textarea></label>`; document.querySelector("textarea[name=note]").focus(); };
+  $("#form").onsubmit = submit;
+}
+
+function readForm() {
+  const f = $("#form"); if (!f) return {};
+  return Object.fromEntries(new FormData(f));
+}
+
+async function submit(e) {
+  e.preventDefault();
+  const f = e.target, d = Object.fromEntries(new FormData(f));
+  for (const k of ["date", "name", "contact"]) {
+    if (!String(d[k] || "").trim()) { const el = f.elements[k]; el.focus(); toast(k === "date" ? "Add your event date" : k === "name" ? "Add your name" : "Add a phone number or email"); return; }
+  }
+  const btn = f.querySelector(".send"); btn.disabled = true; btn.textContent = "Sending…";
+  const dateLabel = new Date(d.date + "T12:00").toLocaleDateString("en-CA", { weekday: "long", month: "long", day: "numeric" });
+  const info = { ...d, first: d.name.trim().split(" ")[0], dateLabel };
+  let ok = false;
+  if (!CONFIG.formEndpoint && /^https?:$/.test(location.protocol) && window.top === window) {
+    try {
+      const r = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ "form-name": "quote", date: d.date, name: d.name, contact: d.contact, note: d.note || "", quote: summaryText(info), total: money(total()) }).toString() });
+      ok = r.ok;
+    } catch (err) {}
+  }
+  if (!ok && CONFIG.formEndpoint) {
+    try {
+      const r = await fetch(CONFIG.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ _subject: `Quote request: ${d.name}, ${d.date}`, ...d, quote: summaryText(info), total: total() }) });
+      ok = r.ok;
+    } catch (err) {}
+  }
+  if (!ok) {
+    try { window.location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Quote request: " + d.name + ", " + d.date)}&body=${encodeURIComponent(summaryText(info))}`; } catch (err) {}
+  }
+  sent = { ...info, ok }; stage = "done"; render();
+}
+
+function render() {
+  renderCards(); renderQuote();
+  const n = count();
+  $("#mcount").textContent = stage === "done" ? "Request ready" : `${n} piece${n === 1 ? "" : "s"}`;
+  $("#mtotal").textContent = money(total());
+  $("#mbar").classList.toggle("show", n > 0 && !$("#quote").classList.contains("open"));
+}
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let tt; function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 2200); }
+
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.inc) setQty(t.dataset.inc, qty[t.dataset.inc] + 1);
+  else if (t.dataset.dec) setQty(t.dataset.dec, qty[t.dataset.dec] - 1);
+  else if (t.dataset.set) { const id = t.dataset.set, n = +t.dataset.n; setQty(id, qty[id] === n ? 0 : n); }
+  else if ("prev" in t.dataset || "next" in t.dataset) { const tr = t.closest("[data-car]").querySelector(".track"); tr.scrollBy({ left: ("next" in t.dataset ? 1 : -1) * tr.clientWidth, behavior: "smooth" }); }
+});
+document.querySelectorAll("[data-car]").forEach((car) => {
+  const tr = car.querySelector(".track"), dots = car.querySelectorAll(".dots i"), peek = car.querySelector(".peek");
+  tr.addEventListener("scroll", () => {
+    const k = Math.round(tr.scrollLeft / tr.clientWidth);
+    dots.forEach((d, j) => d.classList.toggle("on", j === k));
+    if (k > 0) peek.style.opacity = 0;
+  }, { passive: true });
+});
+$("#revs").innerHTML = REVIEWS.map((r) => `
+  <figure class="rev">
+    <div class="stars" aria-label="5 stars">★★★★★</div>
+    <blockquote>“${esc(r.text)}”</blockquote>
+    <figcaption><b>${esc(r.name)}</b> · ${esc(r.event)}</figcaption>
+  </figure>`).join("") + (REVIEWS.length % 2 ? `<div class="rev soon"><p>Rented from us? We’d love to hear how your day went. Send your review to @${CONFIG.instagram} on Instagram.</p></div>` : "");
+const openQ = () => { $("#quote").classList.add("open"); $("#scrim").classList.add("open"); render(); };
+const closeQ = () => { $("#quote").classList.remove("open"); $("#scrim").classList.remove("open"); render(); };
+$("#mopen").onclick = openQ; $("#close").onclick = closeQ; $("#scrim").onclick = closeQ;
+$("#mailLink").href = "mailto:" + CONFIG.email; $("#mailLink").textContent = CONFIG.email;
+const hdr = $("header"); addEventListener("scroll", () => hdr.classList.toggle("scrolled", scrollY > 10), { passive: true });
+render();
+}
+</script>
+</body>
+</html>
