@@ -127,6 +127,9 @@ textarea{min-height:76px;resize:vertical}
 .send{width:100%;background:var(--wine);color:#fff;min-height:54px;font-size:16px;font-weight:600;margin-top:4px}
 .send:hover{background:var(--wine-2)}
 .send:disabled{opacity:.45;cursor:default}
+.avail{margin:-4px 0 2px;font-size:13px;line-height:1.45;color:#4f6b45;background:#eef2e8;border-radius:10px;padding:9px 12px}
+.avail.bad{color:#8a3b2f;background:#f6e6e1}
+.avail.warn{color:#7a5a1e;background:#f5ecd8}
 .fine{font-size:12px;color:var(--muted);text-align:center;margin:10px 0 0}
 .done{text-align:left}
 .done h3{font-size:34px;color:var(--ink);margin:8px 0 8px}
@@ -359,6 +362,10 @@ const CONFIG = {
   email: "hellovvddesigns@gmail.com",
   instagram: "vvd_design",
   rental: "3-day rental",
+  // Booked dates. Add a line to bookings.json each time you approve a rental (see BOOKINGS.md).
+  bookingsFile: "bookings.json",
+  // Optional instead: a Google Sheet published as CSV with columns from,to,statement,centrepiece.
+  bookingsSheetCsv: "",
 };
 // Prices are per 3-day rental. "pool" pieces share stock (6 large arrangements in total).
 const POOLS = { large: 6, centre: 12 };
@@ -381,7 +388,55 @@ try { const s = JSON.parse(localStorage.getItem("vvd-quote") || "{}"); ITEMS.for
 const save = () => { try { localStorage.setItem("vvd-quote", JSON.stringify(qty)); } catch (e) {} };
 
 const used = (pool, except) => ITEMS.filter((i) => i.pool === pool && i.id !== except).reduce((n, i) => n + qty[i.id], 0);
-const maxFor = (item) => POOLS[item.pool] - used(item.pool, item.id);
+// ---- Availability from approved bookings ----
+let BOOKINGS = [];
+let eventDate = "";
+let availMsg = "";
+const BOOK_KEY = { large: "statement", centre: "centrepiece" };
+const shift = (iso, days) => { const d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + days); return d.toISOString().slice(0, 10); };
+const shortDate = (iso) => new Date(iso + "T12:00").toLocaleDateString("en-CA", { month: "short", day: "numeric" });
+// A rental covers the day before (pickup), the event day and the day after (return).
+function cap(pool) {
+  if (!eventDate) return POOLS[pool];
+  const start = shift(eventDate, -1), end = shift(eventDate, 1);
+  const booked = BOOKINGS.filter((b) => b.from <= end && b.to >= start).reduce((n, b) => n + (Number(b[BOOK_KEY[pool]]) || 0), 0);
+  return Math.max(0, POOLS[pool] - booked);
+}
+const maxFor = (item) => cap(item.pool) - used(item.pool, item.id);
+async function loadBookings() {
+  try {
+    if (CONFIG.bookingsSheetCsv) {
+      const rows = (await (await fetch(CONFIG.bookingsSheetCsv, { cache: "no-store" })).text()).trim().split(/\r?\n/).map((l) => l.split(",").map((c) => c.trim()));
+      const head = rows.shift().map((h) => h.toLowerCase());
+      BOOKINGS = rows.map((r) => Object.fromEntries(head.map((h, k) => [h, r[k]])));
+    } else {
+      const j = await (await fetch(CONFIG.bookingsFile, { cache: "no-store" })).json();
+      BOOKINGS = Array.isArray(j) ? j : j.bookings || [];
+    }
+    BOOKINGS = BOOKINGS.filter((b) => /^\d{4}-\d{2}-\d{2}$/.test(b.from || "") && /^\d{4}-\d{2}-\d{2}$/.test(b.to || ""));
+  } catch (e) { BOOKINGS = []; }
+  if (eventDate) applyDate(eventDate); else render();
+}
+function applyDate(iso) {
+  const prevMsg = availMsg, same = iso === eventDate;
+  eventDate = iso; availMsg = "";
+  if (!iso) { render(); return; }
+  const changed = [];
+  Object.keys(POOLS).forEach((pool) => {
+    let over = ITEMS.filter((i) => i.pool === pool).reduce((n, i) => n + qty[i.id], 0) - cap(pool);
+    for (const i of ITEMS.filter((x) => x.pool === pool).reverse()) {
+      if (over <= 0) break;
+      const cut = Math.min(over, qty[i.id]); qty[i.id] -= cut; over -= cut; if (cut) changed.push(i.name);
+    }
+  });
+  const full = Object.keys(POOLS).every((p) => cap(p) === 0);
+  if (full) availMsg = `Everything is booked around ${shortDate(iso)}. Please choose another date.`;
+  else if (changed.length) availMsg = `Some pieces are already booked around ${shortDate(iso)}, so we adjusted your quote to what's available.`;
+  else if (Object.keys(POOLS).some((p) => cap(p) < POOLS[p])) availMsg = `Good news: your pieces are available for ${shortDate(iso)}.`;
+  else availMsg = `Good news: everything is available for ${shortDate(iso)}.`;
+  if (same && !changed.length && prevMsg) availMsg = prevMsg;
+  save(); render();
+}
 const count = () => ITEMS.reduce((n, i) => n + qty[i.id], 0);
 const total = () => ITEMS.reduce((n, i) => n + qty[i.id] * i.price, 0);
 
@@ -416,7 +471,7 @@ function setQty(id, n) {
   const item = ITEMS.find((i) => i.id === id);
   const m = maxFor(item);
   const next = Math.max(0, Math.min(n, m));
-  if (n > m) toast(item.pool === "large" ? `We have ${POOLS.large} statement arrangements in total` : `We have ${POOLS.centre} centrepieces in total`);
+  if (n > m) toast(eventDate && cap(item.pool) < POOLS[item.pool] ? `Only ${cap(item.pool)} available around ${shortDate(eventDate)}` : item.pool === "large" ? `We have ${POOLS.large} statement arrangements in total` : `We have ${POOLS.centre} centrepieces in total`);
   qty[id] = next;
   if (stage === "done") stage = "build";
   save(); render();
@@ -432,8 +487,8 @@ function renderCards() {
     el.querySelector("[data-dec]").disabled = q === 0;
     el.querySelector("[data-inc]").disabled = q >= m;
     el.querySelectorAll("[data-set]").forEach((b) => { const n = +b.dataset.n; b.setAttribute("aria-pressed", String(q === n)); b.disabled = n > m; });
-    const poolLeft = POOLS[i.pool] - used(i.pool);
-    el.querySelector("[data-left]").textContent = poolLeft === 0 ? "All reserved in your quote" : `${poolLeft} of ${POOLS[i.pool]} left to add`;
+    const c = cap(i.pool), poolLeft = c - used(i.pool), on = eventDate ? ` on ${shortDate(eventDate)}` : "";
+    el.querySelector("[data-left]").textContent = c === 0 ? `Booked${on}` : poolLeft === 0 ? "All reserved in your quote" : `${poolLeft} of ${c} available${on}`;
   });
 }
 
@@ -467,7 +522,7 @@ function renderQuote() {
   }
   const n = count();
   if (!n) {
-    body.innerHTML = `<p class="empty">Tap + on any arrangement to start. Your total appears here.</p>`;
+    body.innerHTML = (availMsg ? `<p class="avail${Object.keys(POOLS).every((p) => cap(p) === 0) ? " bad" : availMsg.startsWith("Some") ? " warn" : ""}" role="status" style="margin-top:14px">${esc(availMsg)}</p>` : "") + `<p class="empty">Tap + on any arrangement to start. Your total appears here.</p>`;
     return;
   }
   const keep = readForm();
@@ -477,7 +532,8 @@ function renderQuote() {
     <div class="total"><span>Estimated total</span><b>${money(total())}</b></div>
     <p class="note">${CONFIG.rental}, pickup in Calgary. We confirm your final quote and availability before anything is booked.</p>
     <form id="form" novalidate>
-      <label>Event date<input type="date" name="date" required min="${today.toISOString().slice(0, 10)}" value="${esc(keep.date || "")}" /></label>
+      <label>Event date<input type="date" name="date" required min="${today.toISOString().slice(0, 10)}" value="${esc(eventDate || keep.date || "")}" /></label>
+      ${availMsg ? `<p class="avail${Object.keys(POOLS).every((p) => cap(p) === 0) ? " bad" : availMsg.startsWith("Some") ? " warn" : ""}" role="status">${esc(availMsg)}</p>` : ""}
       <label>Your name<input name="name" autocomplete="name" required placeholder="First and last name" value="${esc(keep.name || "")}" /></label>
       <label>Phone or email<input name="contact" autocomplete="email" required placeholder="Where we should reply" value="${esc(keep.contact || "")}" /></label>
       ${keep.note ? `<label>Note<textarea name="note">${esc(keep.note)}</textarea></label>` : `<button type="button" class="addnote" id="addnote">+ Add a note (venue, colours, questions)</button>`}
@@ -487,6 +543,7 @@ function renderQuote() {
   const an = $("#addnote");
   if (an) an.onclick = () => { an.outerHTML = `<label>Note<textarea name="note" placeholder="Venue, colours, questions"></textarea></label>`; document.querySelector("textarea[name=note]").focus(); };
   $("#form").onsubmit = submit;
+  $("#form").elements.date.addEventListener("change", (e) => applyDate(e.target.value));
 }
 
 function readForm() {
@@ -497,6 +554,7 @@ function readForm() {
 async function submit(e) {
   e.preventDefault();
   const f = e.target, d = Object.fromEntries(new FormData(f));
+  if (eventDate && Object.keys(POOLS).every((p) => cap(p) === 0)) { toast("That date is fully booked. Please choose another"); return; }
   for (const k of ["date", "name", "contact"]) {
     if (!String(d[k] || "").trim()) { const el = f.elements[k]; el.focus(); toast(k === "date" ? "Add your event date" : k === "name" ? "Add your name" : "Add a phone number or email"); return; }
   }
@@ -560,6 +618,7 @@ $("#mopen").onclick = openQ; $("#close").onclick = closeQ; $("#scrim").onclick =
 $("#mailLink").href = "mailto:" + CONFIG.email; $("#mailLink").textContent = CONFIG.email;
 const hdr = $("header"); addEventListener("scroll", () => hdr.classList.toggle("scrolled", scrollY > 10), { passive: true });
 render();
+loadBookings();
 }
 </script>
 </body>
